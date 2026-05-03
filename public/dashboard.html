@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>SafeYatra Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>SafeYatra Dashboard</h1>
+
+<h2 id="displayId"></h2>
+
+<div class="card">
+
+<h2>Register Tourist</h2>
+
+<input id="name" placeholder="Tourist Name">
+
+<input id="location" placeholder="Current Location">
+
+<button onclick="registerTourist()">Register</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>Update Location</h2>
+
+<input id="tid" readonly>
+
+<input id="newlocation" placeholder="New Location">
+
+<button onclick="updateLocation()">Update</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>SOS Emergency</h2>
+
+<input id="sosid" readonly>
+
+<button onclick="sendSOS()">Send SOS</button>
+
+</div>
+
+
+<script>
+
+let touristId = localStorage.getItem("touristId");
+
+if(touristId){
+    document.getElementById("displayId").innerText =
+    "Your SafeYatra Tourist ID: " + touristId;
+
+    document.getElementById("tid").value = touristId;
+    document.getElementById("sosid").value = touristId;
+}
+
+document.getElementById("tid").value = touristId;
+document.getElementById("sosid").value = touristId;
+
+
+/* REGISTER TOURIST */
+
+function registerTourist(){
+
+fetch("/register",{
+
+method:"POST",
+
+headers:{"Content-Type":"application/json"},
+
+body:JSON.stringify({
+
+name:document.getElementById("name").value,
+location:document.getElementById("location").value
+
+})
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+alert("Tourist Registered! ID: " + data.tourist.id)
+
+// Save ID
+localStorage.setItem("touristId", data.tourist.id)
+
+// Update UI instantly
+document.getElementById("displayId").innerText =
+"Your SafeYatra Tourist ID: " + data.tourist.id;
+
+document.getElementById("tid").value = data.tourist.id;
+document.getElementById("sosid").value = data.tourist.id;
+
+})
+
+}
+
+/* UPDATE LOCATION */
+
+function updateLocation(){
+
+let id = localStorage.getItem("touristId");
+
+fetch("/update-location",{
+
+method:"POST",
+
+headers:{"Content-Type":"application/json"},
+
+body:JSON.stringify({
+
+id:id,
+location:document.getElementById("newlocation").value
+
+})
+
+})
+
+.then(res=>res.json())
+.then(data=>alert(data.message))
+
+}
+
+/* SOS ALERT */
+
+function sendSOS(){
+
+let id = localStorage.getItem("touristId");
+
+fetch("/sos",{
+
+method:"POST",
+
+headers:{"Content-Type":"application/json"},
+
+body:JSON.stringify({
+
+id:id
+
+})
+
+})
+
+.then(res=>res.json())
+.then(data=>alert(data.message))
+
+}
+function sendSOS(){
+
+let id = localStorage.getItem("touristId");
+
+if(!id){
+    alert("Please register first!");
+    return;
+}
+
+fetch("/sos",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({ id:id })
+})
+.then(res=>res.json())
+.then(data=>{
+alert(data.message)
+})
+.catch(err=>{
+alert("SOS Failed");
+})
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SOS Alerts</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>🚨 SOS Alerts</h1>
+
+<% sos.forEach(r => { %>
+
+<div class="card">
+    <p><b>Tourist ID:</b> <%= r.tourist_id %></p>
+    <p><b>Location:</b> <%= r.location %></p>
+    <p><b>Time:</b> <%= r.time %></p>
+</div>
+
+<% }) %>
+
+</body>
+</html>

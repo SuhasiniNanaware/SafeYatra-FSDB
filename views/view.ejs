@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tourist List</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Tourist List</h1>
+
+<% tourists.forEach(t => { %>
+
+<div class="card">
+    <p><b>ID:</b> <%= t.id %></p>
+    <p><b>Name:</b> <%= t.name %></p>
+    <p><b>Location:</b> <%= t.location %></p>
+
+    <a href="/delete/<%= t.id %>">Delete</a>
+
+    <form action="/update-location" method="POST">
+        <input type="hidden" name="id" value="<%= t.id %>">
+        <input name="location" placeholder="New Location">
+        <button>Update</button>
+    </form>
+</div>
+
+<% }) %>
+
+</body>
+</html>

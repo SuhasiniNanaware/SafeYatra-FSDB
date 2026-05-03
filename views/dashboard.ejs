@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<h1>SafeYatra Dashboard</h1>
+
+<h2>Register Tourist</h2>
+
+<form action="/register" method="POST">
+<input name="name" placeholder="Name">
+<input name="location" placeholder="Location">
+<button>Register</button>
+</form>
+
+<h2>Tourist List</h2>
+
+<ul>
+
+<% tourists.forEach(t=>{ %>
+
+<li>
+<%= t.name %> - <%= t.location %>
+
+<form action="/update" method="POST" style="display:inline">
+<input type="hidden" name="id" value="<%= t.id %>">
+<input name="location" placeholder="New Location">
+<button>Update</button>
+</form>
+
+<a href="/delete/<%= t.id %>">Delete</a>
+
+</li>
+
+<% }) %>
+
+</ul>
+
+</body>
+</html>

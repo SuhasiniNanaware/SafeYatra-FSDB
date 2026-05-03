@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>SafeYatra Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>SafeYatra</h1>
+<h3>Smart Tourist Safety Monitoring System</h3>
+
+<div class="card">
+
+<h2>Tourist Login</h2>
+
+<input id="username" placeholder="Enter Username">
+
+<input id="password" type="password" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<script>
+
+function login(){
+
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+
+if(username !== "" && password !== ""){
+
+let touristId = Math.floor(1000 + Math.random() * 9000);
+
+localStorage.setItem("touristId", touristId);
+
+alert("Login Successful! Your Tourist ID is " + touristId);
+
+window.location.href = "dashboard.html";
+
+}
+else{
+
+alert("Please enter username and password");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
